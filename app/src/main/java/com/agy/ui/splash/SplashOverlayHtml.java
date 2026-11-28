@@ -30,11 +30,11 @@ public final class SplashOverlayHtml {
         String lang = AppLanguageManager.resolveLanguage(ctx);
         String safeTitle = escape(title == null ? "Antigravity" : title);
         String safe = escape(message == null
-                ? AppLanguageManager.tr(ctx, "unknown error", "error desconocido", "خطأ غير معروف")
+                ? AppLanguageManager.tr(ctx, "unknown error", "error desconocido", "خطأ غير معروف", "ข้อผิดพลาดที่ไม่ทราบสาเหตุ")
                 : message);
-        String retryTxt = AppLanguageManager.tr(ctx, "Retry", "Reintentar", "إعادة المحاولة");
-        String copyTxt = AppLanguageManager.tr(ctx, "Copy Logs", "Copiar registros", "نسخ السجلات");
-        String saveTxt = AppLanguageManager.tr(ctx, "Save Logs", "Guardar registros", "حفظ السجلات");
+        String retryTxt = AppLanguageManager.tr(ctx, "Retry", "Reintentar", "إعادة المحاولة", "ลองใหม่");
+        String copyTxt = AppLanguageManager.tr(ctx, "Copy Logs", "Copiar registros", "نسخ السجلات", "คัดลอกบันทึก");
+        String saveTxt = AppLanguageManager.tr(ctx, "Save Logs", "Guardar registros", "حفظ السجلات", "บันทึกไฟล์ Log");
         String button = retryable
                 ? "  <div class=\"btn-group\">\n"
                 + "    <button class=\"btn retry\" onclick=\"agyRetry()\">" + retryTxt + "</button>\n"

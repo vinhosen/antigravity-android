@@ -8,13 +8,14 @@ if (window.__agUiI18n && window.__agUiI18n.__installed) {
 }
 
 var STORAGE_KEY = 'agy_ui_lang';
-var SUPPORTED_MODES = { auto: 1, en: 1, es: 1, ar: 1 };
+var SUPPORTED_MODES = { auto: 1, en: 1, es: 1, ar: 1, th: 1 };
 
 function normalizeLangCode(raw) {
   if (!raw) return 'en';
   var s = String(raw).trim().toLowerCase();
   if (s.indexOf('ar') === 0) return 'ar';
   if (s.indexOf('es') === 0) return 'es';
+  if (s.indexOf('th') === 0) return 'th';
   return 'en';
 }
 
@@ -35,7 +36,7 @@ function detectSystemLang() {
   try {
     if (window.Android && typeof window.Android.getResolvedAppLanguage === 'function') {
       var nat = window.Android.getResolvedAppLanguage();
-      if (nat === 'ar' || nat === 'es' || nat === 'en') return nat;
+      if (nat === 'ar' || nat === 'es' || nat === 'th' || nat === 'en') return nat;
     }
   } catch (_) {}
   if (BOOT_SYSTEM_LANG) return BOOT_SYSTEM_LANG;
@@ -63,7 +64,7 @@ function readPersistedMode() {
     var ls = String(localStorage.getItem(STORAGE_KEY) || '').trim().toLowerCase();
     if (SUPPORTED_MODES[ls]) return ls;
   } catch (_) {}
-  return 'auto';
+  return 'th';
 }
 
 function resolveActiveLang(mode) {
