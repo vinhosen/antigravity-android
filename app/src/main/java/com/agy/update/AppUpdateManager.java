@@ -57,7 +57,7 @@ public final class AppUpdateManager {
     public static final String STATE_READY = "ready";
 
     private static final String RELEASES_LATEST_URL =
-            "https://api.github.com/repos/Yhoanes/antigravity-android/releases/latest";
+            "https://api.github.com/repos/vinhosen/antigravity-android/releases/latest";
     private static final String USER_AGENT = "Antigravity-Android-Updater/2.35.3";
     private static final long MIN_AUTO_CHECK_GAP_MS = 45_000L;
     private static final String UPDATES_CHANNEL_ID = "agy_updates_channel";

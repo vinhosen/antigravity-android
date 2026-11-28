@@ -1,0 +1,215 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_mode:
+        description: "Build edition"
+        type: choice
+        required: true
+        default: standard
+        options:
+          - standard
+          - dev
+          - region-bypass
+      publish_release:
+        description: "Publish APK to GitHub Releases"
+        type: boolean
+        required: true
+        default: true
+      release_tag:
+        description: "Custom release tag (leave blank to auto-generate from AndroidManifest.xml versionName + run number)"
+        type: string
+        required: false
+        default: ""
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y aapt zipalign apksigner zip unzip
+
+      - name: Configure APK signing keystore
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          STORE_PASS: ${{ secrets.STORE_PASS }}
+          KEY_PASS: ${{ secrets.KEY_PASS }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEY_ALIAS" ] && [ -n "$STORE_PASS" ] && [ -n "$KEY_PASS" ]; then
+            mkdir -p "$HOME/.keys"
+            chmod 700 "$HOME/.keys"
+            printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$HOME/.keys/release.keystore"
+            chmod 600 "$HOME/.keys/release.keystore"
+            {
+              printf 'KEYSTORE=%q\n' "$HOME/.keys/release.keystore"
+              printf 'KEY_ALIAS=%q\n' "$KEY_ALIAS"
+              printf 'STORE_PASS=%q\n' "$STORE_PASS"
+              printf 'KEY_PASS=%q\n' "$KEY_PASS"
+            } > "$HOME/.keys/signing.env"
+            chmod 600 "$HOME/.keys/signing.env"
+            echo "mode=release" >> "$GITHUB_OUTPUT"
+            echo "Configured permanent release keystore at ~/.keys/release.keystore"
+          else
+            echo "::warning::Release keystore secrets (KEYSTORE_BASE64, KEY_ALIAS, STORE_PASS, KEY_PASS) are not fully configured. Falling back to temporary debug keystore — in-app OTA updates require a consistent release keystore."
+            echo "mode=debug" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Resolve build parameters and release tag
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_BUILD_MODE: ${{ inputs.build_mode }}
+          INPUT_PUBLISH_RELEASE: ${{ inputs.publish_release }}
+          INPUT_RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          BUILD_MODE="${INPUT_BUILD_MODE:-standard}"
+          case "$BUILD_MODE" in
+            standard)
+              BUILD_FLAG=""
+              APK_NAME="antigravity.apk"
+              ;;
+            dev)
+              BUILD_FLAG="--dev"
+              APK_NAME="antigravity-dev.apk"
+              ;;
+            region-bypass)
+              BUILD_FLAG="--region-bypass"
+              APK_NAME="antigravity-bypass.apk"
+              ;;
+            *)
+              echo "::error::Unsupported build_mode: $BUILD_MODE"
+              exit 1
+              ;;
+          esac
+
+          VERSION_NAME="$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' app/src/main/AndroidManifest.xml | head -n 1)"
+          if [ -z "$VERSION_NAME" ]; then
+            echo "::error::Could not extract android:versionName from app/src/main/AndroidManifest.xml"
+            exit 1
+          fi
+
+          if [ "$EVENT_NAME" = "push" ]; then
+            RELEASE_TAG="$GITHUB_REF_NAME"
+            SHOULD_PUBLISH="true"
+          else
+            if [ -n "$INPUT_RELEASE_TAG" ]; then
+              RELEASE_TAG="$INPUT_RELEASE_TAG"
+            else
+              RELEASE_TAG="v${VERSION_NAME}-build.${GITHUB_RUN_NUMBER}"
+            fi
+            SHOULD_PUBLISH="${INPUT_PUBLISH_RELEASE:-true}"
+          fi
+
+          {
+            echo "build_mode=$BUILD_MODE"
+            echo "build_flag=$BUILD_FLAG"
+            echo "apk_name=$APK_NAME"
+            echo "version_name=$VERSION_NAME"
+            echo "release_tag=$RELEASE_TAG"
+            echo "should_publish=$SHOULD_PUBLISH"
+          } >> "$GITHUB_OUTPUT"
+
+          echo "Build mode:    $BUILD_MODE"
+          echo "APK filename:  $APK_NAME"
+          echo "Version name:  $VERSION_NAME"
+          echo "Release tag:   $RELEASE_TAG"
+          echo "Publish:       $SHOULD_PUBLISH"
+
+      - name: Build APK
+        env:
+          BUILD_FLAG: ${{ steps.meta.outputs.build_flag }}
+        run: |
+          if [ -n "$BUILD_FLAG" ]; then
+            bash build.sh "$BUILD_FLAG"
+          else
+            bash build.sh
+          fi
+
+      - name: Generate SHA-256 checksum
+        env:
+          APK_NAME: ${{ steps.meta.outputs.apk_name }}
+        run: |
+          test -f "dist/$APK_NAME"
+          (cd dist && sha256sum "$APK_NAME" > "${APK_NAME}.sha256")
+          cat "dist/${APK_NAME}.sha256"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.apk_name }}-${{ steps.meta.outputs.release_tag }}
+          path: |
+            dist/${{ steps.meta.outputs.apk_name }}
+            dist/${{ steps.meta.outputs.apk_name }}.sha256
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: steps.meta.outputs.should_publish == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APK_NAME: ${{ steps.meta.outputs.apk_name }}
+          BUILD_MODE: ${{ steps.meta.outputs.build_mode }}
+          VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+          RELEASE_TAG: ${{ steps.meta.outputs.release_tag }}
+          SIGNING_MODE: ${{ steps.signing.outputs.mode }}
+        run: |
+          SHA256_VALUE="$(awk '{print $1}' "dist/${APK_NAME}.sha256")"
+          APK_SIZE="$(du -h "dist/${APK_NAME}" | awk '{print $1}')"
+
+          cat <<EOF > release_notes.md
+          ## Antigravity Android Self-Hosted Build (\`${RELEASE_TAG}\`)
+
+          - **Version**: \`${VERSION_NAME}\`
+          - **Build Mode**: \`${BUILD_MODE}\`
+          - **Signing**: \`${SIGNING_MODE}\`
+          - **APK File**: \`${APK_NAME}\` (${APK_SIZE})
+          - **SHA-256**: \`${SHA256_VALUE}\`
+          - **Commit**: \`${GITHUB_SHA}\`
+
+          ---
+
+          ### Credits & Attribution
+          This is a self-hosted non-commercial build forked from upstream:
+          - [Yhoanes/antigravity-android](https://github.com/Yhoanes/antigravity-android)
+          - [werdio325-png/antigravity-android](https://github.com/werdio325-png/antigravity-android)
+          EOF
+
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" \
+              "dist/${APK_NAME}" \
+              "dist/${APK_NAME}.sha256" \
+              --clobber
+            gh release edit "$RELEASE_TAG" \
+              --title "Antigravity Android ${RELEASE_TAG} (${BUILD_MODE})" \
+              --notes-file release_notes.md
+          else
+            gh release create "$RELEASE_TAG" \
+              "dist/${APK_NAME}" \
+              "dist/${APK_NAME}.sha256" \
+              --title "Antigravity Android ${RELEASE_TAG} (${BUILD_MODE})" \
+              --notes-file release_notes.md \
+              --target "$GITHUB_SHA"
+          fi
+
+      - name: Clean up signing secrets
+        if: always()
+        run: rm -rf "$HOME/.keys"
