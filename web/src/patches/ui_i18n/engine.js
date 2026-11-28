@@ -19,7 +19,7 @@ var SKIP_TAGS = {
   TEXTAREA: 1
 };
 
-var lowerDictCache = { es: null, ar: null };
+var lowerDictCache = { es: null, ar: null, th: null };
 var isMutatingDom = false;
 var i18nObserver = null;
 var pendingRoots = [];
@@ -28,11 +28,12 @@ var flushScheduled = false;
 function getActiveDict(lang) {
   if (lang === 'es') return DICT_ES;
   if (lang === 'ar') return DICT_AR;
+  if (lang === 'th') return DICT_TH;
   return null;
 }
 
 function getLowerDict(lang) {
-  if (lang !== 'es' && lang !== 'ar') return null;
+  if (lang !== 'es' && lang !== 'ar' && lang !== 'th') return null;
   if (lowerDictCache[lang]) return lowerDictCache[lang];
   var src = getActiveDict(lang);
   if (!src) return null;
@@ -54,6 +55,7 @@ function getLowerDict(lang) {
 function getActivePatterns(lang) {
   if (lang === 'es') return PATTERNS_ES;
   if (lang === 'ar') return PATTERNS_AR;
+  if (lang === 'th') return PATTERNS_TH;
   return null;
 }
 

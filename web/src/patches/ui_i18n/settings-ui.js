@@ -22,6 +22,12 @@ var LANG_UI_TEXT = {
     rowTitle: 'لغة التطبيق',
     rowDesc: 'اختر لغة العرض للقوائم والإعدادات ومربعات الحوار.',
     autoLabel: 'تلقائي (النظام)'
+  },
+  th: {
+    sectionTitle: 'ภาษา',
+    rowTitle: 'ภาษาของแอป',
+    rowDesc: 'เลือกภาษาที่แสดงสำหรับเมนู การตั้งค่า และกล่องโต้ตอบ',
+    autoLabel: 'อัตโนมัติ (ตามระบบ)'
   }
 };
 
@@ -135,6 +141,7 @@ function renderSettingsLanguageSection() {
 
     var opts = [
       { value: 'auto', id: 'agy-settings-lang-opt-auto', text: copy.autoLabel },
+      { value: 'th', id: 'agy-settings-lang-opt-th', text: 'ภาษาไทย' },
       { value: 'en', id: 'agy-settings-lang-opt-en', text: 'English' },
       { value: 'es', id: 'agy-settings-lang-opt-es', text: 'Español' },
       { value: 'ar', id: 'agy-settings-lang-opt-ar', text: 'العربية' }
