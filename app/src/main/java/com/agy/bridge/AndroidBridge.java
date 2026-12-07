@@ -141,6 +141,22 @@ public final class AndroidBridge {
     }
 
     @JavascriptInterface
+    public String getCustomTheme() {
+        return themeBridge.getCustomTheme();
+    }
+
+    @JavascriptInterface
+    public String listCustomThemes() {
+        return themeBridge.listCustomThemes();
+    }
+
+    @JavascriptInterface
+    public boolean setCustomThemeAuth(String authToken, String themeId) {
+        if (!isAuthorized(authToken)) return false;
+        return themeBridge.setCustomTheme(themeId);
+    }
+
+    @JavascriptInterface
     public boolean isDesktopMode() {
         return ui.isDesktopMode();
     }

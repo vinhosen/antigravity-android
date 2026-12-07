@@ -50,6 +50,7 @@ src/patches/theme_sync/config.js
 src/patches/theme_sync/resolve.js
 src/patches/theme_sync/notify.js
 src/patches/theme_sync/install.js
+src/patches/theme_sync/custom-theme-ui.js
 src/patches/theme_sync/public-api.js
 
 bundle iife patches/ui_i18n.js

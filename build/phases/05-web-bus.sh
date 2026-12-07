@@ -23,6 +23,10 @@ if [ -d "$PROJECT/plugins/craft-anything" ]; then
     ( cd "$PROJECT/plugins/craft-anything" && zip -q -r "$STAGE_ASSETS/plugins/craft-anything.zip" . )
     log "  plugins/craft-anything.zip packaged"
 fi
+if [ -d "$PROJECT/themes" ]; then
+    cp -a "$PROJECT/themes" "$STAGE_ASSETS/themes"
+    log "  themes/ copied"
+fi
 # byte-for-byte invariant: assets/web == web/ (build-only files excluded)
 if ! diff -r --exclude=src --exclude=build.sh --exclude=patch_main.py --exclude=src.manifest \
         "$WEB_DIR" "$STAGE_ASSETS/web" >/dev/null 2>&1; then

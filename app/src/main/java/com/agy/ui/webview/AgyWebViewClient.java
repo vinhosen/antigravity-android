@@ -14,6 +14,8 @@ import android.webkit.WebViewClient;
 
 import com.agy.bridge.AndroidBridge;
 import com.agy.oauth.OAuthManager;
+import com.agy.theme.CustomThemeLoader;
+import com.agy.theme.ThemeManager;
 import com.agy.util.LoopbackHost;
 
 import java.util.Locale;
@@ -24,14 +26,17 @@ public final class AgyWebViewClient extends WebViewClient {
     private static final String TAG = "WebViewHost";
 
     private final Context context;
+    private final ThemeManager theme;
     private final OAuthManager oauth;
     private final LocalAssetServer assetServer;
     private final AndroidBridge bridge;
     private final WebViewHost.Listener listener;
 
-    public AgyWebViewClient(Context context, OAuthManager oauth, LocalAssetServer assetServer,
-                            AndroidBridge bridge, WebViewHost.Listener listener) {
+    public AgyWebViewClient(Context context, ThemeManager theme, OAuthManager oauth,
+                            LocalAssetServer assetServer, AndroidBridge bridge,
+                            WebViewHost.Listener listener) {
         this.context = context;
+        this.theme = theme;
         this.oauth = oauth;
         this.assetServer = assetServer;
         this.bridge = bridge;
@@ -182,6 +187,11 @@ public final class AgyWebViewClient extends WebViewClient {
             return null;
         }
         int enginePort = bridge.getEnginePort();
+        WebResourceResponse themeResp = CustomThemeLoader.interceptAsset(
+                request.getUrl(), request.getMethod(), request.getRequestHeaders(), enginePort);
+        if (themeResp != null) {
+            return themeResp;
+        }
         WebResourceResponse assetResp = assetServer.intercept(
                 context, request.getUrl(), request.getMethod(), enginePort);
         if (assetResp != null) {
@@ -200,6 +210,11 @@ public final class AgyWebViewClient extends WebViewClient {
         try {
             Uri uri = Uri.parse(url);
             int enginePort = bridge.getEnginePort();
+            WebResourceResponse themeResp = CustomThemeLoader.interceptAsset(
+                    uri, "GET", null, enginePort);
+            if (themeResp != null) {
+                return themeResp;
+            }
             WebResourceResponse assetResp = assetServer.intercept(context, uri, "GET", enginePort);
             if (assetResp != null) {
                 return assetResp;
@@ -212,6 +227,16 @@ public final class AgyWebViewClient extends WebViewClient {
 
     @Override
     public void onPageFinished(WebView v, String url) {
+        if (theme != null && url != null && !url.isEmpty() && !url.startsWith("about:")) {
+            try {
+                Uri uri = Uri.parse(url);
+                int enginePort = bridge.getEnginePort();
+                if (LoopbackHost.isLoopback(uri) && (enginePort <= 0 || uri.getPort() == enginePort)) {
+                    theme.applyCustomTheme(v);
+                }
+            } catch (Exception ignored) {
+            }
+        }
         if (listener != null) {
             listener.onPageFinished(url);
         }

@@ -1,0 +1,11 @@
+{
+  "id": "Black_Shores",
+  "name": "Black Shores (Shorekeeper)",
+  "author": "killgame1234 (ported for AGY Android)",
+  "version": "1.0.0",
+  "description": "Tethys System abyssal sea with starlight cyan, iris & lilac glass + animated archipelago video",
+  "allowScript": false,
+  "backgroundVideo": "assets/bg.mp4",
+  "backgroundVideoPoster": "assets/bg.webp",
+  "backgroundVideoOpacity": 0.44
+}

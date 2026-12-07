@@ -1,0 +1,98 @@
+/* Capri (Cyberpunk Edgerunners) — Ported for Antigravity Android */
+:root,
+html.dark,
+html.light,
+body,
+body[data-agy-theme],
+body[data-agy-theme].dark,
+body[data-agy-theme].light {
+  --capri-pink: #E61548;
+  --capri-pink-bright: #FF2A60;
+  --capri-green: #00E64D;
+  --capri-void: #07030D;
+
+  --background: rgba(7, 3, 13, 0.56) !important;
+  --body-background: transparent !important;
+  --shell: transparent !important;
+  --shell-canvas: transparent !important;
+  --foreground: #FDF2F6 !important;
+  --primary: #FF2A60 !important;
+  --primary-foreground: #FFFFFF !important;
+  --secondary: rgba(230, 21, 72, 0.22) !important;
+  --secondary-foreground: #E2B8CE !important;
+  --muted: rgba(22, 9, 40, 0.74) !important;
+  --muted-foreground: #C89EB4 !important;
+  --border: rgba(230, 21, 72, 0.34) !important;
+  --card: rgba(17, 6, 30, 0.78) !important;
+  --card-border: rgba(255, 42, 96, 0.52) !important;
+  --sidebar: rgba(10, 4, 19, 0.76) !important;
+  --sidebar-secondary: rgba(230, 21, 72, 0.20) !important;
+  --sidebar-muted: rgba(0, 230, 77, 0.10) !important;
+  --glass: rgba(17, 6, 30, 0.76) !important;
+  --glass-border: rgba(255, 42, 96, 0.42) !important;
+  --glass-highlight: rgba(0, 230, 77, 0.22) !important;
+  --cta: #FF2A60 !important;
+  --cta-foreground: #FFFFFF !important;
+  --link: #39FF7A !important;
+  --code-foreground: #39FF7A !important;
+  --bg-main: #07030D !important;
+  --bg-card: rgba(17, 6, 30, 0.78) !important;
+  --text-primary: #FDF2F6 !important;
+  --text-secondary: #C89EB4 !important;
+}
+
+html, body {
+  background-color: #07030D !important;
+  color: #FDF2F6 !important;
+}
+
+#root,
+body[data-agy-theme] .agy-shell {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(230, 21, 72, 0.14), rgba(0, 230, 77, 0.08)),
+              url("./assets/bg.webp") center / cover no-repeat;
+  opacity: 0.40;
+}
+
+html[data-agy-custom-video="true"] body::before {
+  display: none !important;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  right: 12px;
+  bottom: 84px;
+  width: 84px;
+  height: 84px;
+  z-index: 0;
+  pointer-events: none;
+  background: url("./assets/emblem.webp") center / contain no-repeat;
+  opacity: 0.24;
+  filter: drop-shadow(0 0 10px rgba(255, 42, 96, 0.45));
+}
+
+body[data-agy-theme] .surface-glass,
+body[data-agy-theme] .surface-composer > .surface-composer-card,
+body[data-agy-theme] .agy-card,
+body[data-agy-theme] .agy-fastpick.surface-glass {
+  background: rgba(17, 6, 30, 0.80) !important;
+  border-color: rgba(255, 42, 96, 0.42) !important;
+  box-shadow: 0 0 18px rgba(230, 21, 72, 0.16), inset 0 1px 0 rgba(0, 230, 77, 0.20) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+a {
+  color: #39FF7A;
+}
