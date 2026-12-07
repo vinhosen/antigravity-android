@@ -1,0 +1,24 @@
+{
+  "id": "Attack_on_Titan",
+  "name": "ฝ่าพิภพไททัน — หน่วยสำรวจ",
+  "author": "vinhosen / motionbgs",
+  "version": "1.0.0",
+  "description": "Survey Corps slate, Wings cobalt & Titan lightning gold with Levi/Eren mascot",
+  "allowScript": false,
+  "backgroundVideo": "assets/bg.mp4",
+  "backgroundVideoPoster": "assets/bg.webp",
+  "backgroundVideoOpacity": 0.84,
+  "mascot": {
+    "name": "หน่วยสำรวจ",
+    "badge": "Shinzou",
+    "icon": "assets/mascot.svg",
+    "accent": "#FACC15",
+    "glow": "#3B82F6",
+    "effect": "titan_lightning",
+    "quotes": [
+      "จงถวายดวงใจซะ! (Shinzou wo Sasageyo!)",
+      "ปีกแห่งเสรีภาพพร้อมทะยานสู่เป้าหมายแล้ว",
+      "ถ้าไม่สู้ก็ไม่มีวันชนะ — ลุยงานต่อเลย!"
+    ]
+  }
+}

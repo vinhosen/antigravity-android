@@ -61,12 +61,21 @@ public final class CustomThemeLoader {
 
     private static final String STYLE_ELEMENT_ID = "agy-custom-theme";
     private static final String VIDEO_ELEMENT_ID = "agy-custom-theme-video";
+    private static final String MASCOT_DOCK_ID = "agy-theme-mascot-dock";
+    private static final String FX_CANVAS_ID = "agy-theme-fx-canvas";
+
+    private static final Pattern HEX_COLOR_PATTERN = Pattern.compile("^#[0-9A-Fa-f]{3,8}$");
+    private static final Set<String> ALLOWED_EFFECTS = new HashSet<>(Arrays.asList(
+            "ice_crystals", "serious_punch", "getsuga_slash", "shadow_arise",
+            "antimagic_clover", "magic_petals", "science_sparks",
+            "titan_lightning", "action_manga", "rasengan_chakra"
+    ));
 
     private static final int MAX_JSON_BYTES = 64 * 1024;
     private static final int MAX_CSS_BYTES = 512 * 1024;
     private static final int MAX_JS_BYTES = 256 * 1024;
     private static final long MAX_ASSET_BYTES = 5L * 1024L * 1024L;
-    private static final long MAX_VIDEO_BYTES = 25L * 1024L * 1024L;
+    private static final long MAX_VIDEO_BYTES = 100L * 1024L * 1024L;
 
     private static final Pattern THEME_NAME_PATTERN = Pattern.compile("^[A-Za-z0-9._-]{1,64}$");
     private static final Pattern CSS_URL_PATTERN = Pattern.compile(
@@ -107,6 +116,27 @@ public final class CustomThemeLoader {
             "video/mp4", "video/webm"
     ));
 
+    private static final class MascotConfig {
+        final String name;
+        final String badge;
+        final String icon;
+        final String accent;
+        final String glow;
+        final String effect;
+        final List<String> quotes;
+
+        MascotConfig(String name, String badge, String icon, String accent, String glow,
+                     String effect, List<String> quotes) {
+            this.name = name;
+            this.badge = badge;
+            this.icon = icon;
+            this.accent = accent;
+            this.glow = glow;
+            this.effect = effect;
+            this.quotes = quotes;
+        }
+    }
+
     private static final class ThemeMeta {
         final String id;
         final String name;
@@ -119,10 +149,12 @@ public final class CustomThemeLoader {
         final String backgroundVideoPoster;
         final double backgroundVideoOpacity;
         final boolean hasVideo;
+        final MascotConfig mascot;
 
         ThemeMeta(String id, String name, String author, String version, String description,
                   boolean allowScript, String jsFile, String backgroundVideo,
-                  String backgroundVideoPoster, double backgroundVideoOpacity, boolean hasVideo) {
+                  String backgroundVideoPoster, double backgroundVideoOpacity, boolean hasVideo,
+                  MascotConfig mascot) {
             this.id = id;
             this.name = name;
             this.author = author;
@@ -134,6 +166,7 @@ public final class CustomThemeLoader {
             this.backgroundVideoPoster = backgroundVideoPoster;
             this.backgroundVideoOpacity = backgroundVideoOpacity;
             this.hasVideo = hasVideo;
+            this.mascot = mascot;
         }
     }
 
@@ -319,6 +352,7 @@ public final class CustomThemeLoader {
                 o.put("description", m.description);
                 o.put("allowScript", m.allowScript);
                 o.put("hasVideo", m.hasVideo);
+                o.put("hasMascot", m.mascot != null);
                 arr.put(o);
             } catch (Exception ignored) {
             }
@@ -335,7 +369,8 @@ public final class CustomThemeLoader {
         String jsFile = "theme.js";
         String bgVideo = "";
         String bgPoster = "";
-        double bgOpacity = 0.42;
+        double bgOpacity = 0.78;
+        MascotConfig mascot = null;
 
         File jsonFile = new File(themeDir, "theme.json");
         try {
@@ -367,10 +402,14 @@ public final class CustomThemeLoader {
                     bgPoster = optPoster;
                 }
                 if (obj.has("backgroundVideoOpacity")) {
-                    double op = obj.optDouble("backgroundVideoOpacity", 0.42);
+                    double op = obj.optDouble("backgroundVideoOpacity", 0.78);
                     if (!Double.isNaN(op) && !Double.isInfinite(op)) {
                         bgOpacity = Math.max(0.05, Math.min(1.0, op));
                     }
+                }
+                JSONObject mascotObj = obj.optJSONObject("mascot");
+                if (mascotObj != null) {
+                    mascot = parseMascotConfig(themeDir, mascotObj, name);
                 }
             }
         } catch (Exception e) {
@@ -379,7 +418,57 @@ public final class CustomThemeLoader {
 
         boolean hasVideo = resolveValidVideoAsset(themeDir, bgVideo) != null;
         return new ThemeMeta(id, name, author, version, description, allowScript,
-                jsFile, bgVideo, bgPoster, bgOpacity, hasVideo);
+                jsFile, bgVideo, bgPoster, bgOpacity, hasVideo, mascot);
+    }
+
+    private static MascotConfig parseMascotConfig(File themeDir, JSONObject mObj, String fallbackName) {
+        String mName = mObj.optString("name", fallbackName).trim();
+        if (mName.isEmpty()) {
+            mName = fallbackName;
+        }
+        if (mName.length() > 32) {
+            mName = mName.substring(0, 32);
+        }
+        String mBadge = mObj.optString("badge", "").trim();
+        if (mBadge.length() > 24) {
+            mBadge = mBadge.substring(0, 24);
+        }
+        String rawIcon = normalizeRelativeAssetPath(mObj.optString("icon", ""));
+        String iconPath = "";
+        if (!rawIcon.isEmpty() && resolveValidStaticAsset(themeDir, rawIcon) != null) {
+            iconPath = rawIcon;
+        }
+        String accent = sanitizeHexColor(mObj.optString("accent", ""), "#38BDF8");
+        String glow = sanitizeHexColor(mObj.optString("glow", ""), "#A855F7");
+        String effect = mObj.optString("effect", "magic_petals").trim();
+        if (!ALLOWED_EFFECTS.contains(effect)) {
+            effect = "magic_petals";
+        }
+        List<String> quotes = new ArrayList<>();
+        JSONArray qArr = mObj.optJSONArray("quotes");
+        if (qArr != null) {
+            for (int i = 0; i < Math.min(qArr.length(), 6); i++) {
+                String q = qArr.optString(i, "").trim();
+                if (!q.isEmpty()) {
+                    if (q.length() > 120) {
+                        q = q.substring(0, 120);
+                    }
+                    quotes.add(q);
+                }
+            }
+        }
+        if (quotes.isEmpty()) {
+            quotes.add(mName + " พร้อมช่วยงานแล้ว!");
+        }
+        return new MascotConfig(mName, mBadge, iconPath, accent, glow, effect, quotes);
+    }
+
+    private static String sanitizeHexColor(String raw, String fallback) {
+        if (raw == null) {
+            return fallback;
+        }
+        String t = raw.trim();
+        return HEX_COLOR_PATTERN.matcher(t).matches() ? t : fallback;
     }
 
     private static File resolveValidVideoAsset(File themeDir, String relVideoPath) {
@@ -682,7 +771,8 @@ public final class CustomThemeLoader {
         }
 
         final String scriptPayload = buildApplyScript(
-                requestedId, sanitizedCss, videoUrl, posterUrl, meta.backgroundVideoOpacity, rawJs);
+                requestedId, sanitizedCss, videoUrl, posterUrl, meta.backgroundVideoOpacity,
+                meta.mascot, rawJs);
 
         MainThreadPost.post(new Runnable() {
             @Override
@@ -712,6 +802,11 @@ public final class CustomThemeLoader {
                 + "try{var oldVid=document.getElementById(" + JSONObject.quote(VIDEO_ELEMENT_ID) + ");"
                 + "if(oldVid){try{oldVid.pause();}catch(_e){}try{oldVid.removeAttribute('src');oldVid.load();}catch(_e){}if(oldVid.parentNode)oldVid.parentNode.removeChild(oldVid);}"
                 + "}catch(_e){}"
+                + "try{var oldDock=document.getElementById(" + JSONObject.quote(MASCOT_DOCK_ID) + ");"
+                + "if(oldDock&&oldDock.parentNode)oldDock.parentNode.removeChild(oldDock);"
+                + "var oldCvs=document.getElementById(" + JSONObject.quote(FX_CANVAS_ID) + ");"
+                + "if(oldCvs&&oldCvs.parentNode)oldCvs.parentNode.removeChild(oldCvs);"
+                + "}catch(_e){}"
                 + "try{var oldStyle=document.getElementById(" + JSONObject.quote(STYLE_ELEMENT_ID) + ");"
                 + "if(oldStyle&&oldStyle.parentNode)oldStyle.parentNode.removeChild(oldStyle);"
                 + "}catch(_e){}"
@@ -726,14 +821,22 @@ public final class CustomThemeLoader {
 
     private static String buildApplyScript(String themeId, String sanitizedCss,
                                            String videoUrl, String posterUrl,
-                                           double videoOpacity, String sandboxedJs) {
+                                           double videoOpacity, MascotConfig mascot,
+                                           String sandboxedJs) {
         StringBuilder sb = new StringBuilder();
         sb.append("(function(){");
         sb.append(buildClearJsSnippet());
         sb.append("if(!window.__agyThemeTeardownFns){try{Object.defineProperty(window,'__agyThemeTeardownFns',{value:[],writable:false,configurable:false});}catch(_e){window.__agyThemeTeardownFns=[];}}");
         sb.append("var head=document.head||document.documentElement;");
+        String videoBaseCss = "#" + VIDEO_ELEMENT_ID
+                + "{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;"
+                + "width:100vw!important;height:100lvh!important;min-width:100vw!important;min-height:100vh!important;"
+                + "max-width:none!important;max-height:none!important;object-fit:cover!important;"
+                + "object-position:center center!important;pointer-events:none!important;z-index:0!important;"
+                + "transform:translateZ(0)!important;background:#000!important;}\n"
+                + buildMascotBaseCss(mascot);
         sb.append("if(head){var st=document.createElement('style');st.id=").append(JSONObject.quote(STYLE_ELEMENT_ID)).append(";");
-        sb.append("st.textContent=").append(JSONObject.quote(sanitizedCss)).append(";head.appendChild(st);}");
+        sb.append("st.textContent=").append(JSONObject.quote(videoBaseCss + sanitizedCss)).append(";head.appendChild(st);}");
         sb.append("document.documentElement.setAttribute('data-agy-custom-theme',").append(JSONObject.quote(themeId)).append(");");
 
         if (videoUrl != null && !videoUrl.isEmpty()) {
@@ -748,7 +851,7 @@ public final class CustomThemeLoader {
             if (posterUrl != null && !posterUrl.isEmpty()) {
                 sb.append("vid.poster=").append(JSONObject.quote(posterUrl)).append(";");
             }
-            sb.append("vid.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0;opacity:").append(String.format(Locale.US, "%.3f", videoOpacity)).append(";';");
+            sb.append("vid.style.cssText='position:fixed !important;top:0 !important;left:0 !important;width:100vw !important;height:100lvh !important;min-width:100vw !important;min-height:100vh !important;max-width:none !important;max-height:none !important;object-fit:cover !important;object-position:center center !important;pointer-events:none !important;z-index:0 !important;transform:translateZ(0) !important;opacity:").append(String.format(Locale.US, "%.3f", videoOpacity)).append(" !important;';");
             sb.append("vid.src=").append(JSONObject.quote(videoUrl)).append(";");
             sb.append("document.body.insertBefore(vid,document.body.firstChild);");
             sb.append("document.documentElement.setAttribute('data-agy-custom-video','true');");
@@ -761,6 +864,10 @@ public final class CustomThemeLoader {
             sb.append("if(document.body){mountVid();}else{document.addEventListener('DOMContentLoaded',mountVid,{once:true});}");
         }
 
+        if (mascot != null) {
+            sb.append(buildMascotAndFxScript(themeId, mascot));
+        }
+
         if (sandboxedJs != null && !sandboxedJs.isEmpty()) {
             sb.append("try{");
             sb.append(buildSandboxedScriptWrapper(sandboxedJs));
@@ -769,6 +876,140 @@ public final class CustomThemeLoader {
 
         sb.append("})();");
         return sb.toString();
+    }
+
+    private static String buildMascotBaseCss(MascotConfig mascot) {
+        String accent = mascot != null ? mascot.accent : "#38BDF8";
+        String glow = mascot != null ? mascot.glow : "#A855F7";
+        return "@keyframes agyMascotFloat{0%,100%{transform:translateY(0px) scale(1);}50%{transform:translateY(-2.5px) scale(1.03);}}"
+                + "@keyframes agyMascotPop{0%{opacity:0;transform:translateY(6px) scale(.92);}100%{opacity:1;transform:translateY(0) scale(1);}}"
+                + "#" + MASCOT_DOCK_ID + "{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:5px 10px 4px 10px!important;position:relative!important;z-index:8!important;pointer-events:auto!important;}"
+                + "#agy-theme-mascot-btn{display:inline-flex!important;align-items:center!important;gap:7px!important;padding:3px 10px 3px 4px!important;border-radius:999px!important;border:1px solid " + accent + "!important;background:rgba(10,12,20,0.78)!important;color:#F8FAFC!important;box-shadow:0 0 14px " + glow + "55,inset 0 1px 0 rgba(255,255,255,0.16)!important;cursor:pointer!important;font-size:11px!important;font-weight:600!important;line-height:1!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}"
+                + "#agy-theme-mascot-btn:active{transform:scale(0.95)!important;}"
+                + "#agy-theme-mascot-icon{width:28px!important;height:28px!important;border-radius:50%!important;object-fit:contain!important;flex-shrink:0!important;animation:agyMascotFloat 3.2s ease-in-out infinite!important;filter:drop-shadow(0 0 6px " + accent + ")!important;}"
+                + "#agy-theme-mascot-badge{font-size:9px!important;padding:2px 6px!important;border-radius:999px!important;background:" + accent + "28!important;color:" + accent + "!important;border:1px solid " + accent + "66!important;text-transform:uppercase!important;letter-spacing:0.03em!important;}"
+                + "#agy-theme-fx-toggle{width:26px!important;height:26px!important;border-radius:999px!important;border:1px solid " + accent + "88!important;background:rgba(10,12,20,0.75)!important;color:" + accent + "!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:13px!important;cursor:pointer!important;box-shadow:0 0 10px " + glow + "44!important;}"
+                + "#agy-theme-mascot-bubble{position:absolute!important;left:10px!important;bottom:calc(100% + 4px)!important;max-width:260px!important;padding:6px 10px!important;border-radius:12px!important;border:1px solid " + accent + "99!important;background:rgba(8,10,18,0.92)!important;color:#F8FAFC!important;font-size:11.5px!important;line-height:1.35!important;box-shadow:0 6px 20px rgba(0,0,0,0.5),0 0 12px " + glow + "44!important;pointer-events:none!important;opacity:0;display:none;z-index:20!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);}"
+                + "#agy-theme-mascot-bubble.show{display:block!important;animation:agyMascotPop 200ms ease-out forwards!important;}"
+                + "#" + FX_CANVAS_ID + "{position:fixed!important;top:0!important;left:0!important;width:100vw!important;height:100lvh!important;max-width:none!important;max-height:none!important;pointer-events:none!important;z-index:2!important;}\n";
+    }
+
+    private static String buildMascotAndFxScript(String themeId, MascotConfig mascot) {
+        String iconUrl = (mascot.icon != null && !mascot.icon.isEmpty())
+                ? (ASSET_URL_PREFIX + themeId + "/" + mascot.icon) : "";
+        JSONArray quotesJson = new JSONArray();
+        for (String q : mascot.quotes) {
+            quotesJson.put(q);
+        }
+        StringBuilder js = new StringBuilder();
+        js.append("(function(){");
+        js.append("var themeId=").append(JSONObject.quote(themeId)).append(";");
+        js.append("var cfg={");
+        js.append("name:").append(JSONObject.quote(mascot.name)).append(",");
+        js.append("badge:").append(JSONObject.quote(mascot.badge)).append(",");
+        js.append("icon:").append(JSONObject.quote(iconUrl)).append(",");
+        js.append("accent:").append(JSONObject.quote(mascot.accent)).append(",");
+        js.append("glow:").append(JSONObject.quote(mascot.glow)).append(",");
+        js.append("effect:").append(JSONObject.quote(mascot.effect)).append(",");
+        js.append("quotes:").append(quotesJson.toString());
+        js.append("};");
+        js.append("var fxOn=true,qIdx=0,bubbleTimer=null,rafId=0,obs=null,particles=[],bursts=[];");
+        js.append("var cvs=null,ctx=null;");
+
+        // Canvas setup + particle loop
+        js.append("function ensureCanvas(){");
+        js.append("if(!document.body)return null;");
+        js.append("if(!cvs){cvs=document.createElement('canvas');cvs.id=").append(JSONObject.quote(FX_CANVAS_ID)).append(";");
+        js.append("document.body.appendChild(cvs);ctx=cvs.getContext('2d');resizeCvs();}");
+        js.append("return cvs;}");
+        js.append("function resizeCvs(){if(!cvs)return;var dpr=Math.min(window.devicePixelRatio||1,2);");
+        js.append("cvs.width=Math.floor(window.innerWidth*dpr);cvs.height=Math.floor(window.innerHeight*dpr);");
+        js.append("if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0);}");
+
+        // Ambient particle factory
+        js.append("function spawnAmbient(init){");
+        js.append("var w=window.innerWidth||390,h=window.innerHeight||844;");
+        js.append("var up=(cfg.effect==='shadow_arise'||cfg.effect==='science_sparks'||cfg.effect==='rasengan_chakra'||cfg.effect==='titan_lightning');");
+        js.append("return{x:Math.random()*w,y:init?Math.random()*h:(up?h+12:-12),");
+        js.append("vx:(Math.random()-0.5)*0.65,vy:up?-(0.5+Math.random()*1.1):(0.4+Math.random()*0.95),");
+        js.append("r:1.8+Math.random()*3.4,a:0.25+Math.random()*0.55,rot:Math.random()*6.28,vr:(Math.random()-0.5)*0.05,");
+        js.append("c:Math.random()>0.45?cfg.accent:cfg.glow};}");
+
+        // Tap burst factory
+        js.append("function triggerBurst(cx,cy){if(!fxOn)return;ensureCanvas();");
+        js.append("if(cfg.effect==='serious_punch'||cfg.effect==='rasengan_chakra'||cfg.effect==='titan_lightning'){");
+        js.append("bursts.push({kind:'ring',x:cx,y:cy,r:8,vr:9,life:1,c:cfg.accent});");
+        js.append("bursts.push({kind:'ring',x:cx,y:cy,r:4,vr:6,life:1,c:cfg.glow});}");
+        js.append("if(cfg.effect==='getsuga_slash'||cfg.effect==='antimagic_clover'||cfg.effect==='action_manga'){");
+        js.append("bursts.push({kind:'slash',x:cx,y:cy,r:14,vr:11,ang:-0.45+(Math.random()-0.5)*0.5,life:1,c:cfg.accent});}");
+        js.append("for(var i=0;i<18;i++){var ang=(Math.PI*2*i/18)+Math.random()*0.25;var spd=2.2+Math.random()*4.2;");
+        js.append("bursts.push({kind:'spark',x:cx,y:cy,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd-0.8,r:2.2+Math.random()*3.2,life:1,c:i%2?cfg.accent:cfg.glow});}}");
+
+        // Render tick
+        js.append("function tick(){if(document.documentElement.getAttribute('data-agy-custom-theme')!==themeId){return;}");
+        js.append("if(!fxOn||document.hidden){rafId=0;return;}");
+        js.append("ensureCanvas();if(!ctx){rafId=requestAnimationFrame(tick);return;}");
+        js.append("var w=window.innerWidth||390,h=window.innerHeight||844;ctx.clearRect(0,0,w,h);");
+        js.append("while(particles.length<20)particles.push(spawnAmbient(true));");
+        js.append("for(var i=0;i<particles.length;i++){var p=particles[i];p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;");
+        js.append("if(p.y<-20||p.y>h+20||p.x<-20||p.x>w+20){particles[i]=spawnAmbient(false);continue;}");
+        js.append("ctx.save();ctx.globalAlpha=p.a;ctx.fillStyle=p.c;ctx.strokeStyle=p.c;ctx.translate(p.x,p.y);ctx.rotate(p.rot);");
+        js.append("if(cfg.effect==='ice_crystals'||cfg.effect==='antimagic_clover'){ctx.beginPath();ctx.moveTo(0,-p.r*1.4);ctx.lineTo(p.r,0);ctx.lineTo(0,p.r*1.4);ctx.lineTo(-p.r,0);ctx.closePath();ctx.fill();}");
+        js.append("else if(cfg.effect==='magic_petals'){ctx.beginPath();ctx.ellipse(0,0,p.r*1.5,p.r*0.75,0,0,Math.PI*2);ctx.fill();}");
+        js.append("else if(cfg.effect==='getsuga_slash'||cfg.effect==='titan_lightning'){ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-p.r*1.8,0);ctx.lineTo(p.r*1.8,0);ctx.stroke();}");
+        js.append("else{ctx.beginPath();ctx.arc(0,0,p.r,0,Math.PI*2);ctx.fill();}");
+        js.append("ctx.restore();}");
+        js.append("for(var j=bursts.length-1;j>=0;j--){var b=bursts[j];b.life-=0.036;if(b.life<=0){bursts.splice(j,1);continue;}");
+        js.append("ctx.save();ctx.globalAlpha=Math.max(0,b.life);ctx.strokeStyle=b.c;ctx.fillStyle=b.c;");
+        js.append("if(b.kind==='ring'){b.r+=b.vr;ctx.lineWidth=2.4*b.life;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.stroke();}");
+        js.append("else if(b.kind==='slash'){b.r+=b.vr;ctx.translate(b.x,b.y);ctx.rotate(b.ang);ctx.lineWidth=3.5*b.life;ctx.beginPath();ctx.moveTo(-b.r*1.4,-8);ctx.quadraticCurveTo(0,10,b.r*1.4,-8);ctx.stroke();}");
+        js.append("else{b.x+=b.vx;b.y+=b.vy;b.vy+=0.10;ctx.beginPath();ctx.arc(b.x,b.y,b.r*b.life,0,Math.PI*2);ctx.fill();}");
+        js.append("ctx.restore();}");
+        js.append("rafId=requestAnimationFrame(tick);}");
+
+        // Mount Mascot Dock right at chat composer header (.surface-composer)
+        js.append("function mountMascot(){");
+        js.append("if(document.documentElement.getAttribute('data-agy-custom-theme')!==themeId)return;");
+        js.append("var composer=document.querySelector('.surface-composer');");
+        js.append("if(!composer)return;");
+        js.append("var existing=document.getElementById(").append(JSONObject.quote(MASCOT_DOCK_ID)).append(");");
+        js.append("if(existing&&existing.parentElement===composer)return;");
+        js.append("if(existing&&existing.parentNode)existing.parentNode.removeChild(existing);");
+        js.append("var dock=document.createElement('div');dock.id=").append(JSONObject.quote(MASCOT_DOCK_ID)).append(";dock.setAttribute('data-no-i18n','1');");
+        js.append("var btn=document.createElement('button');btn.id='agy-theme-mascot-btn';btn.type='button';");
+        js.append("if(cfg.icon){var img=document.createElement('img');img.id='agy-theme-mascot-icon';img.src=cfg.icon;img.alt=cfg.name;btn.appendChild(img);}");
+        js.append("var nm=document.createElement('span');nm.textContent=cfg.name;btn.appendChild(nm);");
+        js.append("if(cfg.badge){var bg=document.createElement('span');bg.id='agy-theme-mascot-badge';bg.textContent=cfg.badge;btn.appendChild(bg);}");
+        js.append("var fxBtn=document.createElement('button');fxBtn.id='agy-theme-fx-toggle';fxBtn.type='button';fxBtn.textContent='✨';fxBtn.title='Toggle FX';");
+        js.append("var bubble=document.createElement('div');bubble.id='agy-theme-mascot-bubble';");
+        js.append("btn.addEventListener('click',function(){");
+        js.append("var rect=btn.getBoundingClientRect();triggerBurst(rect.left+rect.width*0.5,rect.top+rect.height*0.5);");
+        js.append("if(!rafId&&fxOn)rafId=requestAnimationFrame(tick);");
+        js.append("if(cfg.quotes&&cfg.quotes.length){bubble.textContent=cfg.quotes[qIdx%cfg.quotes.length];qIdx++;");
+        js.append("bubble.classList.remove('show');void bubble.offsetWidth;bubble.classList.add('show');");
+        js.append("if(bubbleTimer)clearTimeout(bubbleTimer);bubbleTimer=setTimeout(function(){bubble.classList.remove('show');},3200);}");
+        js.append("});");
+        js.append("fxBtn.addEventListener('click',function(){fxOn=!fxOn;fxBtn.style.opacity=fxOn?'1':'0.45';");
+        js.append("if(fxOn){if(!rafId)rafId=requestAnimationFrame(tick);}else{if(ctx&&cvs)ctx.clearRect(0,0,window.innerWidth,window.innerHeight);}});");
+        js.append("dock.appendChild(btn);dock.appendChild(fxBtn);dock.appendChild(bubble);");
+        js.append("var card=composer.querySelector('.surface-composer-card');");
+        js.append("if(card){composer.insertBefore(dock,card);}else{composer.insertBefore(dock,composer.firstChild);}");
+        js.append("}");
+
+        js.append("function boot(){mountMascot();if(!rafId&&fxOn)rafId=requestAnimationFrame(tick);");
+        js.append("if(window.MutationObserver&&document.body){obs=new MutationObserver(function(){mountMascot();});");
+        js.append("obs.observe(document.body,{childList:true,subtree:true});}}");
+        js.append("var onResize=function(){resizeCvs();};window.addEventListener('resize',onResize);");
+        js.append("var onVisFx=function(){if(!document.hidden&&fxOn&&!rafId)rafId=requestAnimationFrame(tick);};");
+        js.append("document.addEventListener('visibilitychange',onVisFx);");
+        js.append("if(document.body){boot();}else{document.addEventListener('DOMContentLoaded',boot,{once:true});}");
+        js.append("window.__agyThemeTeardownFns.push(function(){");
+        js.append("if(rafId)cancelAnimationFrame(rafId);if(obs)obs.disconnect();");
+        js.append("if(bubbleTimer)clearTimeout(bubbleTimer);");
+        js.append("window.removeEventListener('resize',onResize);document.removeEventListener('visibilitychange',onVisFx);");
+        js.append("});");
+        js.append("})();");
+        return js.toString();
     }
 
     /**

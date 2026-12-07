@@ -1,0 +1,24 @@
+{
+  "id": "Black_Clover",
+  "name": "Black Clover — อัสต้า & เนโร",
+  "author": "vinhosen / motionbgs",
+  "version": "1.0.0",
+  "description": "Anti-Magic obsidian, 5-leaf crimson & gold with Nero chibi bird mascot",
+  "allowScript": false,
+  "backgroundVideo": "assets/bg.mp4",
+  "backgroundVideoPoster": "assets/bg.webp",
+  "backgroundVideoOpacity": 0.84,
+  "mascot": {
+    "name": "เนโร (Anti-Bird)",
+    "badge": "5-Leaf",
+    "icon": "assets/mascot.svg",
+    "accent": "#E11D48",
+    "glow": "#F59E0B",
+    "effect": "antimagic_clover",
+    "quotes": [
+      "เวทมนตร์ของฉันคือ การไม่ยอมแพ้ยังไงล่ะ!",
+      "กริมัวร์ 5 แฉกลบล้างบั๊กทุกชนิด!",
+      "อัสต้าบอกว่า พิมพ์พรอมต์มาได้เลย!"
+    ]
+  }
+}

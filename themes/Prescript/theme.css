@@ -1,4 +1,4 @@
-/* Prescript (The Index) — Ported for Antigravity Android (CSS + Declarative Video) */
+/* Prescript (The Index) — 9:16 Vertical Live Wallpaper Edition */
 :root,
 html.dark,
 html.light,
@@ -10,34 +10,34 @@ body[data-agy-theme].light {
   --index-gold: #D4AF37;
   --obsidian-void: #020508;
 
-  --background: rgba(2, 5, 8, 0.56) !important;
+  --background: rgba(2, 5, 8, 0.24) !important;
   --body-background: transparent !important;
   --shell: transparent !important;
   --shell-canvas: transparent !important;
   --foreground: #E6F9FF !important;
   --primary: #00E5FF !important;
   --primary-foreground: #020508 !important;
-  --secondary: rgba(0, 229, 255, 0.14) !important;
-  --secondary-foreground: #8CB8C8 !important;
-  --muted: rgba(5, 16, 26, 0.72) !important;
-  --muted-foreground: #7AA7B8 !important;
-  --border: rgba(0, 229, 255, 0.24) !important;
-  --card: rgba(4, 10, 16, 0.76) !important;
-  --card-border: rgba(0, 229, 255, 0.44) !important;
-  --sidebar: rgba(2, 6, 11, 0.74) !important;
-  --sidebar-secondary: rgba(0, 229, 255, 0.14) !important;
-  --sidebar-muted: rgba(0, 229, 255, 0.07) !important;
-  --glass: rgba(4, 10, 16, 0.74) !important;
-  --glass-border: rgba(0, 229, 255, 0.36) !important;
-  --glass-highlight: rgba(212, 175, 55, 0.22) !important;
+  --secondary: rgba(0, 229, 255, 0.16) !important;
+  --secondary-foreground: #A6D6E6 !important;
+  --muted: rgba(5, 16, 26, 0.62) !important;
+  --muted-foreground: #8DBBCB !important;
+  --border: rgba(0, 229, 255, 0.28) !important;
+  --card: rgba(4, 10, 16, 0.66) !important;
+  --card-border: rgba(0, 229, 255, 0.46) !important;
+  --sidebar: rgba(2, 6, 11, 0.68) !important;
+  --sidebar-secondary: rgba(0, 229, 255, 0.16) !important;
+  --sidebar-muted: rgba(0, 229, 255, 0.08) !important;
+  --glass: rgba(4, 10, 16, 0.66) !important;
+  --glass-border: rgba(0, 229, 255, 0.38) !important;
+  --glass-highlight: rgba(212, 175, 55, 0.24) !important;
   --cta: #00E5FF !important;
   --cta-foreground: #020508 !important;
   --link: #38F6FF !important;
   --code-foreground: #F5DF8B !important;
   --bg-main: #020508 !important;
-  --bg-card: rgba(4, 10, 16, 0.76) !important;
+  --bg-card: rgba(4, 10, 16, 0.66) !important;
   --text-primary: #E6F9FF !important;
-  --text-secondary: #8CB8C8 !important;
+  --text-secondary: #9AC7D6 !important;
 }
 
 html, body {
@@ -58,12 +58,12 @@ body::before {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 35%, rgba(0, 229, 255, 0.10), transparent 65%),
-              url("./assets/bg.webp") center / cover no-repeat;
-  opacity: 0.42;
+  background: url("./assets/bg.webp") center / cover no-repeat;
+  opacity: 0.72;
 }
 
-html[data-agy-custom-video="true"] body::before {
+html[data-agy-custom-video="true"] body::before,
+html[data-agy-custom-video="true"] body::after {
   display: none !important;
 }
 
@@ -72,12 +72,12 @@ body::after {
   position: fixed;
   right: 16px;
   bottom: 84px;
-  width: 92px;
-  height: 92px;
+  width: 86px;
+  height: 86px;
   z-index: 0;
   pointer-events: none;
   background: url("./assets/emblem.webp") center / contain no-repeat;
-  opacity: 0.18;
+  opacity: 0.22;
   filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.35));
 }
 
@@ -85,15 +85,15 @@ body[data-agy-theme] .surface-glass,
 body[data-agy-theme] .surface-composer > .surface-composer-card,
 body[data-agy-theme] .agy-card,
 body[data-agy-theme] .agy-fastpick.surface-glass {
-  background: rgba(4, 10, 16, 0.78) !important;
-  border-color: rgba(0, 229, 255, 0.32) !important;
-  box-shadow: 0 0 18px rgba(0, 229, 255, 0.10), inset 0 1px 0 rgba(212, 175, 55, 0.18) !important;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: rgba(4, 10, 16, 0.68) !important;
+  border-color: rgba(0, 229, 255, 0.34) !important;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.12), inset 0 1px 0 rgba(212, 175, 55, 0.20) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
 button, [role="button"], select {
-  border-color: rgba(0, 229, 255, 0.28);
+  border-color: rgba(0, 229, 255, 0.30);
 }
 
 a {

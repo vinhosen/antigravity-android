@@ -2,10 +2,10 @@
   "id": "Prescript",
   "name": "Prescript (The Index)",
   "author": "killgame1234 (ported for AGY Android)",
-  "version": "1.0.0",
-  "description": "Abyssal OLED obsidian with Prescript cyan & Index gold + animated fate-thread background",
+  "version": "1.1.0",
+  "description": "Abyssal OLED obsidian with Prescript cyan & Index gold + 1080x1920 animated vertical wallpaper",
   "allowScript": false,
   "backgroundVideo": "assets/bg.mp4",
   "backgroundVideoPoster": "assets/bg.webp",
-  "backgroundVideoOpacity": 0.45
+  "backgroundVideoOpacity": 0.85
 }

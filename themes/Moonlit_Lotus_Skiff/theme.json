@@ -2,10 +2,10 @@
   "id": "Moonlit_Lotus_Skiff",
   "name": "Moonlit Lotus Skiff",
   "author": "killgame1234 (ported for AGY Android)",
-  "version": "1.0.0",
-  "description": "Serene moonlit twilight sky, warm lantern gold & cyan bloom with anime video background",
+  "version": "1.1.0",
+  "description": "Serene moonlit twilight sky, warm lantern gold & 1080x1920 vertical anime live wallpaper",
   "allowScript": false,
   "backgroundVideo": "assets/bg.mp4",
   "backgroundVideoPoster": "assets/bg.webp",
-  "backgroundVideoOpacity": 0.44
+  "backgroundVideoOpacity": 0.84
 }

@@ -1,0 +1,24 @@
+{
+  "id": "Solo_Leveling",
+  "name": "Solo Leveling — จักรพรรดิเงา",
+  "author": "vinhosen / motionbgs",
+  "version": "1.0.0",
+  "description": "Shadow Monarch violet & System blue with Igris mascot & Arise shadow particles",
+  "allowScript": false,
+  "backgroundVideo": "assets/bg.mp4",
+  "backgroundVideoPoster": "assets/bg.webp",
+  "backgroundVideoOpacity": 0.85,
+  "mascot": {
+    "name": "อิกรีส (Shadow)",
+    "badge": "ARISE",
+    "icon": "assets/mascot.svg",
+    "accent": "#A855F7",
+    "glow": "#38BDF8",
+    "effect": "shadow_arise",
+    "quotes": [
+      "[SYSTEM] จงตื่นขึ้น (ARISE) — พร้อมรับคำสั่งครับ",
+      "พลังเงาของจักรพรรดิซองจินอูพร้อมลุยแล้ว",
+      "[QUEST] เคลียร์งานวันนี้เพื่อรับ EXP โบนัส!"
+    ]
+  }
+}

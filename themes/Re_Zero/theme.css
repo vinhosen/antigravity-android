@@ -1,0 +1,82 @@
+/* Re:Zero — เอมิเลีย & แพ็ค — 9:16 Vertical Live Wallpaper + Mascot Edition */
+:root,
+html.dark,
+html.light,
+body,
+body[data-agy-theme],
+body[data-agy-theme].dark,
+body[data-agy-theme].light {
+  --background: rgba(10, 8, 24, 0.24) !important;
+  --body-background: transparent !important;
+  --shell: transparent !important;
+  --shell-canvas: transparent !important;
+  --foreground: #F5F3FF !important;
+  --primary: #A855F7 !important;
+  --primary-foreground: #FFFFFF !important;
+  --secondary: rgba(168, 85, 247, 0.22) !important;
+  --secondary-foreground: #C4B5FD !important;
+  --muted: rgba(18, 14, 38, 0.68) !important;
+  --muted-foreground: #C4B5FD !important;
+  --border: rgba(196, 181, 253, 0.34) !important;
+  --card: rgba(18, 14, 38, 0.68) !important;
+  --card-border: rgba(168, 85, 247, 0.52) !important;
+  --sidebar: rgba(12, 9, 28, 0.72) !important;
+  --sidebar-secondary: rgba(168, 85, 247, 0.22) !important;
+  --sidebar-muted: rgba(18, 14, 38, 0.68) !important;
+  --glass: rgba(18, 14, 38, 0.68) !important;
+  --glass-border: rgba(168, 85, 247, 0.52) !important;
+  --glass-highlight: rgba(168, 85, 247, 0.22) !important;
+  --cta: #A855F7 !important;
+  --cta-foreground: #FFFFFF !important;
+  --link: #7DD3FC !important;
+  --code-foreground: #E9D5FF !important;
+  --bg-main: #070512 !important;
+  --bg-card: rgba(18, 14, 38, 0.68) !important;
+  --text-primary: #F5F3FF !important;
+  --text-secondary: #C4B5FD !important;
+}
+
+html, body {
+  background-color: #070512 !important;
+  color: #F5F3FF !important;
+}
+
+#root,
+body[data-agy-theme] .agy-shell {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("./assets/bg.webp") center / cover no-repeat;
+  opacity: 0.72;
+}
+
+html[data-agy-custom-video="true"] body::before {
+  display: none !important;
+}
+
+body[data-agy-theme] .surface-glass,
+body[data-agy-theme] .surface-composer > .surface-composer-card,
+body[data-agy-theme] .agy-card,
+body[data-agy-theme] .agy-fastpick.surface-glass {
+  background: rgba(18, 14, 38, 0.68) !important;
+  border-color: rgba(168, 85, 247, 0.52) !important;
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.22), inset 0 1px 0 rgba(196, 181, 253, 0.34) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+button, [role="button"], select {
+  border-color: rgba(196, 181, 253, 0.34);
+}
+
+a {
+  color: #7DD3FC;
+}

@@ -1,0 +1,24 @@
+{
+  "id": "One_Punch_Man",
+  "name": "One Punch Man — ไซตามะ",
+  "author": "vinhosen / motionbgs",
+  "version": "1.0.0",
+  "description": "Hero yellow & cape crimson theme with Saitama chibi mascot & serious punch shockwave",
+  "allowScript": false,
+  "backgroundVideo": "assets/bg.mp4",
+  "backgroundVideoPoster": "assets/bg.webp",
+  "backgroundVideoOpacity": 0.84,
+  "mascot": {
+    "name": "ไซตามะ",
+    "badge": "Caped Baldy",
+    "icon": "assets/mascot.svg",
+    "accent": "#FACC15",
+    "glow": "#EF4444",
+    "effect": "serious_punch",
+    "quotes": [
+      "OK... แค่หมัดเดียวบั๊กก็หายเกลี้ยงแล้ว",
+      "รีบทำงานให้เสร็จ จะได้ไปทันลดราคาซุปเปอร์มาร์เก็ต!",
+      "หมัดเอาจริงต่อเนื่อง: Serious Series!"
+    ]
+  }
+}

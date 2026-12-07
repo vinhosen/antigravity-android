@@ -1,0 +1,24 @@
+{
+  "id": "Naruto",
+  "name": "Naruto — นารูโตะ & คุรามะ",
+  "author": "vinhosen / motionbgs",
+  "version": "1.0.0",
+  "description": "Konoha night, Sage chakra orange & Rasengan cyan with chibi Kurama mascot",
+  "allowScript": false,
+  "backgroundVideo": "assets/bg.mp4",
+  "backgroundVideoPoster": "assets/bg.webp",
+  "backgroundVideoOpacity": 0.84,
+  "mascot": {
+    "name": "คุรามะ & นารูโตะ",
+    "badge": "Rasengan",
+    "icon": "assets/mascot.svg",
+    "accent": "#F97316",
+    "glow": "#38BDF8",
+    "effect": "rasengan_chakra",
+    "quotes": [
+      "ดาเตะบาโย! นี่แหละวิถีนินจาของฉัน!",
+      "กระสุนวงจักร (Rasengan!) พร้อมลุยงานแล้ว!",
+      "จักระเก้าหางเต็มหลอด ไม่มีวันยอมแพ้!"
+    ]
+  }
+}

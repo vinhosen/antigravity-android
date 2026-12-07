@@ -173,6 +173,7 @@ function renderCustomThemeSettingsSection() {
       opt.value = item.id;
       var label = item.name || item.id;
       if (item.hasVideo) label += ' [Video]';
+      if (item.hasMascot) label += ' [Mascot]';
       if (item.allowScript) label += ' [JS]';
       opt.textContent = label;
       selEl.appendChild(opt);
