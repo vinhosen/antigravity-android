@@ -74,4 +74,20 @@ public final class ThemeManager {
     public void applyToWebView(WebView webView) {
         WebViewPainter.apply(webView, controller.getBackgroundColor());
     }
+
+    public String getCustomTheme() {
+        return controller.getCustomTheme();
+    }
+
+    public boolean setCustomTheme(String themeId) {
+        return controller.setCustomTheme(themeId);
+    }
+
+    public String listCustomThemesJson() {
+        return controller.listCustomThemesJson();
+    }
+
+    public void applyCustomTheme(WebView webView) {
+        controller.applyCustomTheme(webView);
+    }
 }

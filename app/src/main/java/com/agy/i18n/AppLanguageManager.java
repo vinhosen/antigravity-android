@@ -6,7 +6,7 @@ import android.content.SharedPreferences;
 import java.util.Locale;
 
 /**
- * Persists and resolves the user's UI language preference ("auto", "en", "es", "ar")
+ * Persists and resolves the user's UI language preference ("auto", "en", "es", "ar", "th")
  * across both the Web UI and native Android overlays/notifications.
  */
 public final class AppLanguageManager {
@@ -19,25 +19,25 @@ public final class AppLanguageManager {
 
     public static String normalizeMode(String mode) {
         if (mode == null) {
-            return "auto";
+            return "th";
         }
         String m = mode.trim().toLowerCase(Locale.US);
-        if ("en".equals(m) || "es".equals(m) || "ar".equals(m) || "auto".equals(m)) {
+        if ("en".equals(m) || "es".equals(m) || "ar".equals(m) || "th".equals(m) || "auto".equals(m)) {
             return m;
         }
-        return "auto";
+        return "th";
     }
 
     public static String getMode(Context context) {
         if (context == null) {
-            return "auto";
+            return "th";
         }
         try {
             SharedPreferences sp = context.getApplicationContext()
                     .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-            return normalizeMode(sp.getString(KEY_LANG_MODE, "auto"));
+            return normalizeMode(sp.getString(KEY_LANG_MODE, "th"));
         } catch (Throwable ignored) {
-            return "auto";
+            return "th";
         }
     }
 
@@ -73,6 +73,9 @@ public final class AppLanguageManager {
                 if (lower.startsWith("es")) {
                     return "es";
                 }
+                if (lower.startsWith("th")) {
+                    return "th";
+                }
             }
         } catch (Throwable ignored) {
         }
@@ -84,12 +87,19 @@ public final class AppLanguageManager {
     }
 
     public static String tr(Context context, String en, String es, String ar) {
+        return tr(context, en, es, ar, en);
+    }
+
+    public static String tr(Context context, String en, String es, String ar, String th) {
         String lang = resolveLanguage(context);
         if ("ar".equals(lang)) {
             return ar;
         }
         if ("es".equals(lang)) {
             return es;
+        }
+        if ("th".equals(lang)) {
+            return th;
         }
         return en;
     }

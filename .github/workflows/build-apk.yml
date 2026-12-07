@@ -102,9 +102,10 @@ jobs:
               ;;
           esac
 
-          VERSION_NAME="$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' app/src/main/AndroidManifest.xml | head -n 1)"
-          if [ -z "$VERSION_NAME" ]; then
-            echo "::error::Could not extract android:versionName from app/src/main/AndroidManifest.xml"
+          BASE_VERSION_NAME="$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' app/src/main/AndroidManifest.xml | head -n 1)"
+          BASE_VERSION_CODE="$(sed -n 's/.*android:versionCode="\([0-9]*\)".*/\1/p' app/src/main/AndroidManifest.xml | head -n 1)"
+          if [ -z "$BASE_VERSION_NAME" ] || [ -z "$BASE_VERSION_CODE" ]; then
+            echo "::error::Could not extract android:versionName/versionCode from app/src/main/AndroidManifest.xml"
             exit 1
           fi
 
@@ -115,25 +116,48 @@ jobs:
             if [ -n "$INPUT_RELEASE_TAG" ]; then
               RELEASE_TAG="$INPUT_RELEASE_TAG"
             else
-              RELEASE_TAG="v${VERSION_NAME}-build.${GITHUB_RUN_NUMBER}"
+              RELEASE_TAG="v${BASE_VERSION_NAME}-build.${GITHUB_RUN_NUMBER}"
             fi
             SHOULD_PUBLISH="${INPUT_PUBLISH_RELEASE:-true}"
           fi
+
+          EFFECTIVE_VERSION_NAME="$(printf '%s' "$RELEASE_TAG" | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//; s/^[vV]+//')"
+          if ! printf '%s' "$EFFECTIVE_VERSION_NAME" | grep -Eq '^[0-9]+(\.[0-9]+){1,3}(-[A-Za-z0-9._-]+)?(\+[A-Za-z0-9._-]+)?$'; then
+            echo "::error::Invalid normalized versionName '${EFFECTIVE_VERSION_NAME}' derived from release_tag '${RELEASE_TAG}'"
+            exit 1
+          fi
+          EFFECTIVE_VERSION_CODE=$((BASE_VERSION_CODE + GITHUB_RUN_NUMBER))
 
           {
             echo "build_mode=$BUILD_MODE"
             echo "build_flag=$BUILD_FLAG"
             echo "apk_name=$APK_NAME"
-            echo "version_name=$VERSION_NAME"
+            echo "version_name=$EFFECTIVE_VERSION_NAME"
+            echo "version_code=$EFFECTIVE_VERSION_CODE"
             echo "release_tag=$RELEASE_TAG"
             echo "should_publish=$SHOULD_PUBLISH"
           } >> "$GITHUB_OUTPUT"
 
           echo "Build mode:    $BUILD_MODE"
           echo "APK filename:  $APK_NAME"
-          echo "Version name:  $VERSION_NAME"
+          echo "Version name:  $EFFECTIVE_VERSION_NAME"
+          echo "Version code:  $EFFECTIVE_VERSION_CODE"
           echo "Release tag:   $RELEASE_TAG"
           echo "Publish:       $SHOULD_PUBLISH"
+
+      - name: Patch AndroidManifest.xml version
+        env:
+          VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+          VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+        run: |
+          MANIFEST="app/src/main/AndroidManifest.xml"
+          sed -i -E \
+            -e "s/android:versionCode=\"[0-9]+\"/android:versionCode=\"${VERSION_CODE}\"/" \
+            -e "s/android:versionName=\"[^\"]+\"/android:versionName=\"${VERSION_NAME}\"/" \
+            "$MANIFEST"
+          grep -q "android:versionCode=\"${VERSION_CODE}\"" "$MANIFEST"
+          grep -q "android:versionName=\"${VERSION_NAME}\"" "$MANIFEST"
+          echo "Patched $MANIFEST -> versionCode=${VERSION_CODE}, versionName=${VERSION_NAME}"
 
       - name: Build APK
         env:
@@ -144,6 +168,18 @@ jobs:
           else
             bash build.sh
           fi
+
+      - name: Verify APK version metadata
+        env:
+          APK_NAME: ${{ steps.meta.outputs.apk_name }}
+          VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+          VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+        run: |
+          BADGING="$(aapt dump badging "dist/$APK_NAME" | head -n 5)"
+          echo "$BADGING"
+          printf '%s\n' "$BADGING" | grep -Fq "versionCode='${VERSION_CODE}'"
+          printf '%s\n' "$BADGING" | grep -Fq "versionName='${VERSION_NAME}'"
+          echo "Verified APK badging matches versionCode=${VERSION_CODE}, versionName=${VERSION_NAME}"
 
       - name: Generate SHA-256 checksum
         env:
@@ -169,6 +205,7 @@ jobs:
           APK_NAME: ${{ steps.meta.outputs.apk_name }}
           BUILD_MODE: ${{ steps.meta.outputs.build_mode }}
           VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+          VERSION_CODE: ${{ steps.meta.outputs.version_code }}
           RELEASE_TAG: ${{ steps.meta.outputs.release_tag }}
           SIGNING_MODE: ${{ steps.signing.outputs.mode }}
         run: |
@@ -178,7 +215,7 @@ jobs:
           cat <<EOF > release_notes.md
           ## Antigravity Android Self-Hosted Build (\`${RELEASE_TAG}\`)
 
-          - **Version**: \`${VERSION_NAME}\`
+          - **Version**: \`${VERSION_NAME}\` (\`${VERSION_CODE}\`)
           - **Build Mode**: \`${BUILD_MODE}\`
           - **Signing**: \`${SIGNING_MODE}\`
           - **APK File**: \`${APK_NAME}\` (${APK_SIZE})

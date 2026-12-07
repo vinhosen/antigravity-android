@@ -1,0 +1,24 @@
+{
+  "id": "Bleach",
+  "name": "Bleach — อิจิโกะ บังไค",
+  "author": "vinhosen / motionbgs",
+  "version": "1.0.0",
+  "description": "Shinigami void, Bankai crimson & Getsuga cyan with Hollow Mask mascot",
+  "allowScript": false,
+  "backgroundVideo": "assets/bg.mp4",
+  "backgroundVideoPoster": "assets/bg.webp",
+  "backgroundVideoOpacity": 0.84,
+  "mascot": {
+    "name": "ฮอลโลว์อิจิโกะ",
+    "badge": "Bankai",
+    "icon": "assets/mascot.svg",
+    "accent": "#EF4444",
+    "glow": "#00E5FF",
+    "effect": "getsuga_slash",
+    "quotes": [
+      "บังไค! เทนสะ ซันเงสึ!",
+      "เขี้ยว月 (เก็ตสึกะ เท็นโช) ฟันบั๊กขาดสะบั้น!",
+      "แรงดันวิญญาณพร้อมเต็มพิกัดแล้ว"
+    ]
+  }
+}

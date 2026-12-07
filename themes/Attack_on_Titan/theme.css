@@ -1,0 +1,82 @@
+/* ฝ่าพิภพไททัน — หน่วยสำรวจ — 9:16 Vertical Live Wallpaper + Mascot Edition */
+:root,
+html.dark,
+html.light,
+body,
+body[data-agy-theme],
+body[data-agy-theme].dark,
+body[data-agy-theme].light {
+  --background: rgba(10, 14, 20, 0.24) !important;
+  --body-background: transparent !important;
+  --shell: transparent !important;
+  --shell-canvas: transparent !important;
+  --foreground: #F1F5F9 !important;
+  --primary: #3B82F6 !important;
+  --primary-foreground: #FFFFFF !important;
+  --secondary: rgba(59, 130, 246, 0.22) !important;
+  --secondary-foreground: #93C5FD !important;
+  --muted: rgba(16, 22, 32, 0.70) !important;
+  --muted-foreground: #93C5FD !important;
+  --border: rgba(59, 130, 246, 0.36) !important;
+  --card: rgba(16, 22, 32, 0.70) !important;
+  --card-border: rgba(250, 204, 21, 0.48) !important;
+  --sidebar: rgba(11, 16, 24, 0.74) !important;
+  --sidebar-secondary: rgba(59, 130, 246, 0.22) !important;
+  --sidebar-muted: rgba(16, 22, 32, 0.70) !important;
+  --glass: rgba(16, 22, 32, 0.70) !important;
+  --glass-border: rgba(250, 204, 21, 0.48) !important;
+  --glass-highlight: rgba(59, 130, 246, 0.22) !important;
+  --cta: #3B82F6 !important;
+  --cta-foreground: #FFFFFF !important;
+  --link: #FACC15 !important;
+  --code-foreground: #FDE047 !important;
+  --bg-main: #090C10 !important;
+  --bg-card: rgba(16, 22, 32, 0.70) !important;
+  --text-primary: #F1F5F9 !important;
+  --text-secondary: #93C5FD !important;
+}
+
+html, body {
+  background-color: #090C10 !important;
+  color: #F1F5F9 !important;
+}
+
+#root,
+body[data-agy-theme] .agy-shell {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("./assets/bg.webp") center / cover no-repeat;
+  opacity: 0.72;
+}
+
+html[data-agy-custom-video="true"] body::before {
+  display: none !important;
+}
+
+body[data-agy-theme] .surface-glass,
+body[data-agy-theme] .surface-composer > .surface-composer-card,
+body[data-agy-theme] .agy-card,
+body[data-agy-theme] .agy-fastpick.surface-glass {
+  background: rgba(16, 22, 32, 0.70) !important;
+  border-color: rgba(250, 204, 21, 0.48) !important;
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.22), inset 0 1px 0 rgba(59, 130, 246, 0.36) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+button, [role="button"], select {
+  border-color: rgba(59, 130, 246, 0.36);
+}
+
+a {
+  color: #FACC15;
+}

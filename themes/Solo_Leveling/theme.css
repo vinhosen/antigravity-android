@@ -1,0 +1,82 @@
+/* Solo Leveling — จักรพรรดิเงา — 9:16 Vertical Live Wallpaper + Mascot Edition */
+:root,
+html.dark,
+html.light,
+body,
+body[data-agy-theme],
+body[data-agy-theme].dark,
+body[data-agy-theme].light {
+  --background: rgba(6, 4, 18, 0.24) !important;
+  --body-background: transparent !important;
+  --shell: transparent !important;
+  --shell-canvas: transparent !important;
+  --foreground: #F3E8FF !important;
+  --primary: #9333EA !important;
+  --primary-foreground: #FFFFFF !important;
+  --secondary: rgba(147, 51, 234, 0.24) !important;
+  --secondary-foreground: #C084FC !important;
+  --muted: rgba(12, 8, 30, 0.70) !important;
+  --muted-foreground: #C084FC !important;
+  --border: rgba(147, 51, 234, 0.38) !important;
+  --card: rgba(12, 8, 30, 0.70) !important;
+  --card-border: rgba(56, 189, 248, 0.48) !important;
+  --sidebar: rgba(8, 5, 22, 0.74) !important;
+  --sidebar-secondary: rgba(147, 51, 234, 0.24) !important;
+  --sidebar-muted: rgba(12, 8, 30, 0.70) !important;
+  --glass: rgba(12, 8, 30, 0.70) !important;
+  --glass-border: rgba(56, 189, 248, 0.48) !important;
+  --glass-highlight: rgba(147, 51, 234, 0.24) !important;
+  --cta: #9333EA !important;
+  --cta-foreground: #FFFFFF !important;
+  --link: #38BDF8 !important;
+  --code-foreground: #7DD3FC !important;
+  --bg-main: #04020D !important;
+  --bg-card: rgba(12, 8, 30, 0.70) !important;
+  --text-primary: #F3E8FF !important;
+  --text-secondary: #C084FC !important;
+}
+
+html, body {
+  background-color: #04020D !important;
+  color: #F3E8FF !important;
+}
+
+#root,
+body[data-agy-theme] .agy-shell {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("./assets/bg.webp") center / cover no-repeat;
+  opacity: 0.72;
+}
+
+html[data-agy-custom-video="true"] body::before {
+  display: none !important;
+}
+
+body[data-agy-theme] .surface-glass,
+body[data-agy-theme] .surface-composer > .surface-composer-card,
+body[data-agy-theme] .agy-card,
+body[data-agy-theme] .agy-fastpick.surface-glass {
+  background: rgba(12, 8, 30, 0.70) !important;
+  border-color: rgba(56, 189, 248, 0.48) !important;
+  box-shadow: 0 0 18px rgba(147, 51, 234, 0.24), inset 0 1px 0 rgba(147, 51, 234, 0.38) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+button, [role="button"], select {
+  border-color: rgba(147, 51, 234, 0.38);
+}
+
+a {
+  color: #38BDF8;
+}

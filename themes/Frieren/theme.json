@@ -1,0 +1,24 @@
+{
+  "id": "Frieren",
+  "name": "Frieren — ฟรีเรนคำอธิษฐาน",
+  "author": "vinhosen / motionbgs",
+  "version": "1.0.0",
+  "description": "Moonlight indigo, Zoltraak aqua & elven gold with chibi Frieren mascot & petals",
+  "allowScript": false,
+  "backgroundVideo": "assets/bg.mp4",
+  "backgroundVideoPoster": "assets/bg.webp",
+  "backgroundVideoOpacity": 0.85,
+  "mascot": {
+    "name": "ฟรีเรน",
+    "badge": "Zoltraak",
+    "icon": "assets/mascot.svg",
+    "accent": "#38BDF8",
+    "glow": "#FDE047",
+    "effect": "magic_petals",
+    "quotes": [
+      "รอแค่แป๊บเดียวเอง... แค่ 10 ปีเท่านั้นแหละ",
+      "จงยิงเวทโซลทรัค! จัดการงานนี้ให้จบสวยๆ",
+      "หีบสมบัติใบนี้ไม่ใช่มิมิคแน่นอน... มั้งนะ"
+    ]
+  }
+}

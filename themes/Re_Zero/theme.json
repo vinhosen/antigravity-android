@@ -1,0 +1,24 @@
+{
+  "id": "Re_Zero",
+  "name": "Re:Zero — เอมิเลีย & แพ็ค",
+  "author": "vinhosen / motionbgs",
+  "version": "1.0.0",
+  "description": "Re:Zero ice-amethyst palette with Puck frost spirit mascot & crystal FX",
+  "allowScript": false,
+  "backgroundVideo": "assets/bg.mp4",
+  "backgroundVideoPoster": "assets/bg.webp",
+  "backgroundVideoOpacity": 0.84,
+  "mascot": {
+    "name": "แพ็ค & เอมิเลีย",
+    "badge": "Ice Spirit",
+    "icon": "assets/mascot.svg",
+    "accent": "#7DD3FC",
+    "glow": "#A855F7",
+    "effect": "ice_crystals",
+    "quotes": [
+      "เอมิเลียตันฝากมาบอกว่า เดี๋ยวแพ็คช่วยดูโค้ดให้เอง!",
+      "Return by Death? ไม่ต้องรีเซ็ตหรอก ลุยต่อเลย!",
+      "พลังน้ำแข็งบริสุทธิ์พร้อมแช่แข็งบั๊กทั้งหมดแล้ว"
+    ]
+  }
+}

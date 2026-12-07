@@ -1,0 +1,11 @@
+{
+  "id": "Capri",
+  "name": "Capri (Cyberpunk)",
+  "author": "killgame1234 (ported for AGY Android)",
+  "version": "1.1.0",
+  "description": "Edgerunners neon crimson-magenta, toxic emerald green & 1080x1920 vertical anime live wallpaper",
+  "allowScript": false,
+  "backgroundVideo": "assets/bg.mp4",
+  "backgroundVideoPoster": "assets/bg.webp",
+  "backgroundVideoOpacity": 0.80
+}

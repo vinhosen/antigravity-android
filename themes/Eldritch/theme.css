@@ -1,0 +1,98 @@
+/* Eldritch (Crimson Void) — 9:16 Vertical Live Wallpaper Edition */
+:root,
+html.dark,
+html.light,
+body,
+body[data-agy-theme],
+body[data-agy-theme].dark,
+body[data-agy-theme].light {
+  --crimson-neon: #FF1E38;
+  --wine-deep: #3A030E;
+  --oled-void: #040002;
+
+  --background: rgba(4, 0, 2, 0.22) !important;
+  --body-background: transparent !important;
+  --shell: transparent !important;
+  --shell-canvas: transparent !important;
+  --foreground: #F5E6E8 !important;
+  --primary: #FF1E38 !important;
+  --primary-foreground: #FFFFFF !important;
+  --secondary: rgba(255, 30, 56, 0.18) !important;
+  --secondary-foreground: #E2BCC3 !important;
+  --muted: rgba(20, 2, 6, 0.64) !important;
+  --muted-foreground: #CFA8AF !important;
+  --border: rgba(255, 30, 56, 0.30) !important;
+  --card: rgba(8, 0, 3, 0.68) !important;
+  --card-border: rgba(255, 30, 56, 0.48) !important;
+  --sidebar: rgba(4, 0, 2, 0.70) !important;
+  --sidebar-secondary: rgba(255, 30, 56, 0.18) !important;
+  --sidebar-muted: rgba(255, 30, 56, 0.08) !important;
+  --glass: rgba(8, 0, 3, 0.68) !important;
+  --glass-border: rgba(255, 30, 56, 0.42) !important;
+  --glass-highlight: rgba(255, 77, 100, 0.20) !important;
+  --cta: #FF1E38 !important;
+  --cta-foreground: #FFFFFF !important;
+  --link: #FF4D64 !important;
+  --code-foreground: #FF8FA0 !important;
+  --bg-main: #040002 !important;
+  --bg-card: rgba(8, 0, 3, 0.68) !important;
+  --text-primary: #F5E6E8 !important;
+  --text-secondary: #CFA8AF !important;
+}
+
+html, body {
+  background-color: #040002 !important;
+  color: #F5E6E8 !important;
+}
+
+#root,
+body[data-agy-theme] .agy-shell {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("./assets/bg.webp") center / cover no-repeat;
+  opacity: 0.72;
+}
+
+html[data-agy-custom-video="true"] body::before,
+html[data-agy-custom-video="true"] body::after {
+  display: none !important;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  right: 16px;
+  bottom: 84px;
+  width: 78px;
+  height: 78px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: url("./assets/eye.webp") center / cover no-repeat;
+  opacity: 0.24;
+  filter: drop-shadow(0 0 12px rgba(255, 30, 56, 0.55));
+}
+
+body[data-agy-theme] .surface-glass,
+body[data-agy-theme] .surface-composer > .surface-composer-card,
+body[data-agy-theme] .agy-card,
+body[data-agy-theme] .agy-fastpick.surface-glass {
+  background: rgba(8, 0, 3, 0.70) !important;
+  border-color: rgba(255, 30, 56, 0.38) !important;
+  box-shadow: 0 0 20px rgba(255, 30, 56, 0.16), inset 0 1px 0 rgba(255, 77, 100, 0.20) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+a {
+  color: #FF4D64;
+}

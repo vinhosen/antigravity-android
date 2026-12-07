@@ -2,20 +2,23 @@ package com.agy.theme;
 
 import android.app.Activity;
 import android.content.Context;
+import android.webkit.WebView;
 
 import com.agy.util.MainThreadPost;
 
-/** Owns the persisted theme mode and resolved current context. */
+/** Owns the persisted theme mode, active custom theme, and resolved current context. */
 public final class ThemeController {
 
     private final Context appContext;
     private Context currentContext;
     private int mode;
+    private String customTheme;
 
     public ThemeController(Context context) {
         this.appContext = context.getApplicationContext();
         this.currentContext = context;
         this.mode = ThemePrefs.load(this.appContext);
+        this.customTheme = ThemePrefs.loadCustomTheme(this.appContext);
     }
 
     public void updateContext(Context context) {
@@ -127,5 +130,29 @@ public final class ThemeController {
 
     public void applyLauncherIcon() {
         LauncherIconSwitcher.apply(currentContext != null ? currentContext : appContext, isLauncherDark());
+    }
+
+    public String getCustomTheme() {
+        return customTheme != null ? customTheme : "";
+    }
+
+    public boolean setCustomTheme(String themeId) {
+        String normalized = themeId != null ? themeId.trim() : "";
+        if (!normalized.isEmpty() && !CustomThemeLoader.isValidThemeId(normalized)) {
+            return false;
+        }
+        this.customTheme = normalized;
+        ThemePrefs.saveCustomTheme(appContext, normalized);
+        return true;
+    }
+
+    public String listCustomThemesJson() {
+        Context ctx = currentContext != null ? currentContext : appContext;
+        return CustomThemeLoader.listThemesJson(ctx);
+    }
+
+    public void applyCustomTheme(WebView webView) {
+        Context ctx = currentContext != null ? currentContext : appContext;
+        CustomThemeLoader.applyToWebView(ctx, webView, getCustomTheme());
     }
 }

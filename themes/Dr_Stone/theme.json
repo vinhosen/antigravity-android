@@ -1,0 +1,24 @@
+{
+  "id": "Dr_Stone",
+  "name": "Dr. Stone — เซ็นคู",
+  "author": "vinhosen / motionbgs",
+  "version": "1.0.0",
+  "description": "Science emerald & petrification lime with Senku mascot & science spark FX",
+  "allowScript": false,
+  "backgroundVideo": "assets/bg.mp4",
+  "backgroundVideoPoster": "assets/bg.webp",
+  "backgroundVideoOpacity": 0.84,
+  "mascot": {
+    "name": "เซ็นคู",
+    "badge": "10 Billion%",
+    "icon": "assets/mascot.svg",
+    "accent": "#10B981",
+    "glow": "#84CC16",
+    "effect": "science_sparks",
+    "quotes": [
+      "น่าตื่นเต้นเป็นบ้าเลย! โอกาสสำเร็จ 10,000,000,000%!",
+      "อาณาจักรวิทยาศาสตร์พร้อมรันโค้ดแล้ว!",
+      "ลองผิดลองถูกทีละมิลลิเมตร นั่นแหละวิทยาศาสตร์"
+    ]
+  }
+}

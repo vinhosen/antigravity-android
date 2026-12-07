@@ -1,0 +1,24 @@
+{
+  "id": "Sakamoto_Days",
+  "name": "Sakamoto Days — ซากาโมโต้",
+  "author": "vinhosen / motionbgs",
+  "version": "1.0.0",
+  "description": "Sakamoto Store mint & assassin red with chibi Taro Sakamoto mascot & manga FX",
+  "allowScript": false,
+  "backgroundVideo": "assets/bg.mp4",
+  "backgroundVideoPoster": "assets/bg.webp",
+  "backgroundVideoOpacity": 0.84,
+  "mascot": {
+    "name": "ทาโร่ ซากาโมโต้",
+    "badge": "Store #1",
+    "icon": "assets/mascot.svg",
+    "accent": "#10B981",
+    "glow": "#EF4444",
+    "effect": "action_manga",
+    "quotes": [
+      "กฎของครอบครัว: ห้ามฆ่า (แต่ฆ่าบั๊กได้เต็มที่)",
+      "ยินดีต้อนรับสู่ร้านซากาโมโต้ จะรับซาลาเปาไหมครับ?",
+      "หมดเวลาทำงานแล้ว รีบเคลียร์ให้ทันมื้อเย็น!"
+    ]
+  }
+}

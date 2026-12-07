@@ -133,7 +133,8 @@ public final class CustomTabLauncher {
                     context,
                     "Open in browser",
                     "Abrir en el navegador",
-                    "فتح في المتصفح"
+                    "فتح في المتصفح",
+                    "เปิดในเบราว์เซอร์"
             );
             Intent chooser = Intent.createChooser(fallback, chooserTitle);
             chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

@@ -1,0 +1,11 @@
+{
+  "id": "Eldritch",
+  "name": "Eldritch (Crimson Void)",
+  "author": "killgame1234 (ported for AGY Android)",
+  "version": "1.1.0",
+  "description": "Pitch-black OLED void with crimson ocular horror glow & 1080x1920 vertical live wallpaper",
+  "allowScript": false,
+  "backgroundVideo": "assets/bg.mp4",
+  "backgroundVideoPoster": "assets/bg.webp",
+  "backgroundVideoOpacity": 0.82
+}

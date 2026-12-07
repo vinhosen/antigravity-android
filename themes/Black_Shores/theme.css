@@ -1,0 +1,99 @@
+/* Black Shores (Shorekeeper) — 9:16 Vertical Live Wallpaper Edition */
+:root,
+html.dark,
+html.light,
+body,
+body[data-agy-theme],
+body[data-agy-theme].dark,
+body[data-agy-theme].light {
+  --tethys-cyan: #00F0FF;
+  --tethys-cyan-glow: #38BDF8;
+  --tethys-iris: #818CF8;
+  --tethys-lilac: #C084FC;
+  --abyssal-black: #020611;
+
+  --background: rgba(2, 6, 17, 0.24) !important;
+  --body-background: transparent !important;
+  --shell: transparent !important;
+  --shell-canvas: transparent !important;
+  --foreground: #F8FAFC !important;
+  --primary: #00F0FF !important;
+  --primary-foreground: #020611 !important;
+  --secondary: rgba(0, 240, 255, 0.16) !important;
+  --secondary-foreground: #D5E2F0 !important;
+  --muted: rgba(6, 14, 34, 0.64) !important;
+  --muted-foreground: #A6B8CC !important;
+  --border: rgba(129, 140, 248, 0.30) !important;
+  --card: rgba(4, 10, 28, 0.68) !important;
+  --card-border: rgba(0, 240, 255, 0.40) !important;
+  --sidebar: rgba(2, 6, 17, 0.70) !important;
+  --sidebar-secondary: rgba(0, 240, 255, 0.14) !important;
+  --sidebar-muted: rgba(129, 140, 248, 0.08) !important;
+  --glass: rgba(4, 10, 28, 0.68) !important;
+  --glass-border: rgba(0, 240, 255, 0.36) !important;
+  --glass-highlight: rgba(192, 132, 252, 0.22) !important;
+  --cta: #00F0FF !important;
+  --cta-foreground: #020611 !important;
+  --link: #38BDF8 !important;
+  --code-foreground: #C4B5FD !important;
+  --bg-main: #020611 !important;
+  --bg-card: rgba(4, 10, 28, 0.68) !important;
+  --text-primary: #F8FAFC !important;
+  --text-secondary: #A6B8CC !important;
+}
+
+html, body {
+  background-color: #020611 !important;
+  color: #F8FAFC !important;
+}
+
+#root,
+body[data-agy-theme] .agy-shell {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("./assets/bg.webp") center / cover no-repeat;
+  opacity: 0.72;
+}
+
+html[data-agy-custom-video="true"] body::before,
+html[data-agy-custom-video="true"] body::after {
+  display: none !important;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  right: 16px;
+  bottom: 84px;
+  width: 82px;
+  height: 82px;
+  z-index: 0;
+  pointer-events: none;
+  background: url("./assets/crest.svg") center / contain no-repeat;
+  opacity: 0.22;
+  filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.45));
+}
+
+body[data-agy-theme] .surface-glass,
+body[data-agy-theme] .surface-composer > .surface-composer-card,
+body[data-agy-theme] .agy-card,
+body[data-agy-theme] .agy-fastpick.surface-glass {
+  background: rgba(4, 10, 28, 0.70) !important;
+  border-color: rgba(0, 240, 255, 0.36) !important;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.14), inset 0 1px 0 rgba(192, 132, 252, 0.22) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+a {
+  color: #38BDF8;
+}
